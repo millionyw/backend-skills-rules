@@ -96,7 +96,7 @@ cp config/servers.example.json config/servers.json
 
 | 技能 | 说明 |
 |------|------|
-| [git-add-message](skills/git-add-message/SKILL.md) | **暂存代码与变更记录脱节** — 自动收集会话改动文件、ruff 格式审查与修复 Python 文件、询问暂存、按功能分组生成 commit message 条目并写入变更文档，智能合并到已有相关条目而非简单追加。仅执行 `git add` 和文档写入，禁止执行 `git commit`。 |
+| [git-add-message](skills/git-add-message/SKILL.md) | **暂存代码并更新 commit message 文档（以用户意图为锚点）** — 自动收集会话改动文件、ruff 格式审查与修复 Python 文件、询问暂存，以用户意图驱动生成 commit message（而非仅依赖 git diff），智能合并到已有相关条目。写入 `docs/虚拟电厂后端更新-commit-message.md`。仅执行 `git add` 和文档写入，禁止执行 `git commit`。 |
 | [git-commit](skills/git-commit/SKILL.md) | **完整提交流程** — ruff 修复 → 逐文件暂存（排除 LOCAL_ONLY_FILES）→ 读取 commit message 文档 → 提交 → fetch/rebase，冲突时保留本地规则文件。 |
 
 ### 📋 项目管理与工作记录
@@ -109,6 +109,9 @@ cp config/servers.example.json config/servers.json
 | [recording-ideas](skills/recording-ideas/SKILL.md) | **想法/经验无处记录** — 结构化记录想法和经验，支持分类（技术/产品/运维经验/AI Agent 经验）和任务关联。 |
 | [work-log-prompt](skills/work-log-prompt/SKILL.md) | **工作日志容易遗漏** — 完成工作后主动提示记录日志，采用"目的导向"格式（为什么做 + 做了什么），按归属分类整理而非简单追加。 |
 | [llm-wiki](skills/llm-wiki/SKILL.md) | **个人 LLM 知识库维护（Karpathy LLM Wiki 模式）** — 将原始源（任务/日志/周报/运维文档）摄取为 Obsidian vault 中互相链接的 wiki 页面；查询带来源引用并归档答案；健康检查（死链、孤儿页、过期与矛盾页面）。依赖 `obsidian-markdown` 技能提供语法规范。 |
+| [agent-panel-push](skills/agent-panel-push/SKILL.md) | **推送待确认事项到桌面悬浮面板** — 主动触发：得出结论、任务做完、需要拍板或有重要发现即推；写入共享本地 SQLite；`--project` 必须按当前任务自行判断，禁止照抄示例。依赖 Confirm Panel 项目（`AGENT_PANEL_HOME`）。 |
+| [agent-panel-assess](skills/agent-panel-assess/SKILL.md) | **重估面板事项优先级** — 重新评估已有事项的重要性与紧急度；批量打分走 stdin JSON，排序分由程序统一计算。 |
+| [agent-panel-status](skills/agent-panel-status/SKILL.md) | **更新事项状态与处理结论** — 严格区分 `done` 与 `dismissed`，支持按会话批量收尾和稍后提醒；resolution 沉淀为决策日志。 |
 
 ### 🔧 仓库维护
 
@@ -142,7 +145,7 @@ cp config/servers.example.json config/servers.json
 | SSH 到服务器装软件/改配置 | `linux-ssh-ops` + `AGENTS_OPS_RULES` |
 | 同步代码到远程服务器 | `sync-to-209` |
 | 从远程服务器拉取代码到本地 | `sync-from-209` |
-| 暂存代码并记录变更 | `git-add-message` |
+| 暂存代码并更新变更记录 | `git-add-message` |
 | 提交代码（ruff → 暂存 → commit → rebase） | `git-commit` |
 | 创建一个新任务 | `managing-tasks` |
 | 同步任务进度和日志 | `tracking-progress` |
@@ -150,6 +153,9 @@ cp config/servers.example.json config/servers.json
 | 记录一个想法或经验 | `recording-ideas` |
 | 忘了写工作日志 | `work-log-prompt` + `global-behavior-rules` |
 | 摄取/查询/体检个人知识库 wiki | `llm-wiki` |
+| 把结论/待确认事项推到桌面面板 | `agent-panel-push` |
+| 按重要性/紧急度重排面板事项 | `agent-panel-assess` |
+| 标记面板事项完成/忽略/稍后 | `agent-panel-status` |
 | ORM 模型与数据库表结构不一致 | `orm-diff` |
 | 运维操作不规范 | `AGENTS_OPS_RULES` |
 
@@ -179,6 +185,9 @@ backend-skills-rules/
 │   ├── recording-ideas/        # 想法 & 经验记录
 │   ├── work-log-prompt/        # 工作日志提示
 │   ├── llm-wiki/               # 个人 LLM 知识库（wiki）维护
+│   ├── agent-panel-push/       # 推送待确认事项到桌面面板（主动触发）
+│   ├── agent-panel-assess/     # 重估面板事项优先级
+│   ├── agent-panel-status/     # 更新面板事项状态与结论
 │   ├── sync-skills-to-repo/   # 同步技能/规则到本仓库
 │   └── orm-diff/              # ORM 与数据库表结构对比
 │       └── scripts/

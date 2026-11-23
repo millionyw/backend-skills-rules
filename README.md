@@ -96,7 +96,7 @@ cp config/servers.example.json config/servers.json
 
 | Skill | Description |
 |-------|-------------|
-| [git-add-message](skills/git-add-message/SKILL.md) | **Keep staged files in sync with change log** — Auto-collects modified files in session, runs ruff check/format on Python files, asks to stage, groups by feature, and appends commit message entries to a change document. Intelligently merges into existing related entries instead of always appending new ones. Only performs `git add` and doc updates; never runs `git commit`. |
+| [git-add-message](skills/git-add-message/SKILL.md) | **Stage code and sync with change log** — Collects modified files from session, runs ruff check/format on Python files, asks to stage, then generates commit message entries based on user intent (not just diff), intelligently merges into existing related entries. Updates `docs/虚拟电厂后端更新-commit-message.md`. Only performs `git add` and doc updates; never runs `git commit`. |
 | [git-commit](skills/git-commit/SKILL.md) | **Full commit workflow** — ruff fix → per-file staging (excludes LOCAL_ONLY_FILES) → reads commit message doc → commit → fetch/rebase, preserving local rule files on conflict. |
 
 ### 📋 Project & Work Management
@@ -109,6 +109,9 @@ cp config/servers.example.json config/servers.json
 | [recording-ideas](skills/recording-ideas/SKILL.md) | **Structured idea & experience capture** — Records with category tags (tech / product / ops / AI agent experience) and optional task linking. |
 | [work-log-prompt](skills/work-log-prompt/SKILL.md) | **Never miss a work log** — Prompts to log after each substantial task; uses "purpose-driven" format (why + what), organizes by project/ops category instead of appending. |
 | [llm-wiki](skills/llm-wiki/SKILL.md) | **Personal LLM knowledge base maintenance (Karpathy LLM Wiki pattern)** — Ingests raw sources (tasks/logs/reports/ops docs) into an Obsidian vault as linked wiki pages, answers queries with source citations and archives them, runs health checks (broken wikilinks, orphans, stale/contradictory pages). Requires the `obsidian-markdown` skill for syntax conventions. |
+| [agent-panel-push](skills/agent-panel-push/SKILL.md) | **Push pending items to a desktop floating panel** — Proactive trigger: push whenever you reach a conclusion, finish a task, need a decision, or find something important. Writes to a shared local SQLite; `--project` must be judged per task, never copied from examples. Requires Confirm Panel project (`AGENT_PANEL_HOME`). |
+| [agent-panel-assess](skills/agent-panel-assess/SKILL.md) | **Re-score panel items** — Re-evaluate importance/urgency of existing items; batch input via stdin JSON, program computes the ranking score uniformly. |
+| [agent-panel-status](skills/agent-panel-status/SKILL.md) | **Update item status and resolution** — Strict distinction between `done` and `dismissed`, supports session batch close and deferred reminders; resolution becomes a decision log. |
 
 ### 🔧 Repository Maintenance
 
@@ -142,7 +145,7 @@ cp config/servers.example.json config/servers.json
 | SSH to server, install software, change config | `linux-ssh-ops` + `AGENTS_OPS_RULES` |
 | Sync code to remote server | `sync-to-209` |
 | Pull code from remote server to local | `sync-from-209` |
-| Stage code and record changes | `git-add-message` |
+| Stage code and update change log | `git-add-message` |
 | Full commit workflow (ruff → stage → commit → rebase) | `git-commit` |
 | Create a new task | `managing-tasks` |
 | Sync task progress with logs | `tracking-progress` |
@@ -150,6 +153,9 @@ cp config/servers.example.json config/servers.json
 | Record an idea or experience | `recording-ideas` |
 | Forgot to write work log | `work-log-prompt` + `global-behavior-rules` |
 | Ingest/query/lint personal knowledge wiki | `llm-wiki` |
+| Push a conclusion/decision to the desktop panel | `agent-panel-push` |
+| Re-rank panel items by importance/urgency | `agent-panel-assess` |
+| Mark a panel item done/dismissed/deferred | `agent-panel-status` |
 | Sync skills/rules to this repo | `sync-skills-to-repo` |
 | ORM model vs DB table diff | `orm-diff` |
 | Ops not following standards | `AGENTS_OPS_RULES` |
@@ -180,6 +186,9 @@ backend-skills-rules/
 │   ├── recording-ideas/        # Idea & experience capture
 │   ├── work-log-prompt/        # Work log prompt
 │   ├── llm-wiki/               # Personal LLM knowledge base (wiki) maintenance
+│   ├── agent-panel-push/       # Push pending items to desktop panel (proactive)
+│   ├── agent-panel-assess/     # Re-score panel items
+│   ├── agent-panel-status/     # Update panel item status & resolution
 │   ├── sync-skills-to-repo/   # Sync skills/rules to this repo
 │   └── orm-diff/              # ORM vs DB table structure diff
 │       └── scripts/
