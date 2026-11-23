@@ -112,7 +112,7 @@ REGISTRY = [
         "id": 10,
         "name": "global-behavior-rules",
         "type": "rule",
-        "desc": "全局行为规则 (工作日志提示)",
+        "desc": "全局行为规则 (工作日志提示 + 实质性任务收尾主动推送待确认事项)",
         "config_steps": [],
         "deploy_rules": False,
     },

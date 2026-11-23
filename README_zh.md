@@ -128,7 +128,7 @@ cp config/servers.example.json config/servers.json
 
 | 规则 | 说明 |
 |------|------|
-| [global-behavior-rules](rules/global-behavior-rules.md) | 每次完成实质性工作后自动提示记录工作日志。 |
+| [global-behavior-rules](rules/global-behavior-rules.md) | 完成实质性任务后自动提示记录工作日志；并在回复前主动推送一条待确认事项到桌面面板（按任务性质判断，不依赖用户明说）。 |
 
 ### 🖥️ 运维强制规范
 
@@ -152,6 +152,7 @@ cp config/servers.example.json config/servers.json
 | 生成日报/周报 | `generating-reports` |
 | 记录一个想法或经验 | `recording-ideas` |
 | 忘了写工作日志 | `work-log-prompt` + `global-behavior-rules` |
+| 完成任务得出结论/交付物（推送到面板） | `global-behavior-rules` + `agent-panel-push` |
 | 摄取/查询/体检个人知识库 wiki | `llm-wiki` |
 | 把结论/待确认事项推到桌面面板 | `agent-panel-push` |
 | 按重要性/紧急度重排面板事项 | `agent-panel-assess` |

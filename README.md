@@ -128,7 +128,7 @@ cp config/servers.example.json config/servers.json
 
 | Rule | Description |
 |------|-------------|
-| [global-behavior-rules](rules/global-behavior-rules.md) | Auto-prompt to record work log after completing substantial tasks. |
+| [global-behavior-rules](rules/global-behavior-rules.md) | Auto-prompt to record work log after substantial tasks, and proactively push a pending item to the desktop panel before replying (judged by task nature, not by explicit user request). |
 
 ### 🖥️ Server Operations Compliance
 
@@ -152,6 +152,7 @@ cp config/servers.example.json config/servers.json
 | Generate daily/weekly report | `generating-reports` |
 | Record an idea or experience | `recording-ideas` |
 | Forgot to write work log | `work-log-prompt` + `global-behavior-rules` |
+| Finished a task with a conclusion/deliverable (push to panel) | `global-behavior-rules` + `agent-panel-push` |
 | Ingest/query/lint personal knowledge wiki | `llm-wiki` |
 | Push a conclusion/decision to the desktop panel | `agent-panel-push` |
 | Re-rank panel items by importance/urgency | `agent-panel-assess` |
