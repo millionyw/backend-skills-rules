@@ -142,6 +142,38 @@ echo "正文" | cpanel.exe add --project <项目名> --title <标题> --content 
 
 `--session` 用「项目-日期」或任务标识，方便一次任务的多条事项成组收敛。
 
+## ★ `--session` 进阶：Claude Code 会话传真实 session_id
+
+当本技能在 **Claude Code** 会话中运行（`--source claude-code`）时，`--session` 应传**真实的 Claude Code session id**，而不是「项目-日期」。这样面板可以把事项精确关联回会话，支持后续 `claude --resume <id>` 接管。
+
+### 获取方式（上下文直传 → hook 映射 → grep 兜底）
+
+新会话启动时 SessionStart hook 会把 `session_id`/`transcript_path` 写入映射文件，**同时注入对话上下文**——如果本会话上下文里已出现 `<session_info>` 块（含 session_id），**直接用它**，调用时加 `--session-id` 直通，最可靠：
+
+```bash
+"C:/Users/Lenovo/.workbuddy/binaries/python/envs/default/Scripts/python.exe" \
+  "C:/Users/Lenovo/.claude/hooks/resolve_session.py" \
+  --cwd "<当前会话工作目录>" \
+  --session-id "<上下文 <session_info> 里的 id>"   # 有则必传（method=direct）
+  --fingerprint "<可选：本次会话中一段有识别性的文本>"
+```
+
+stdout 输出 `method=...` / `session_id=...` / `transcript_path=...`：
+
+| method | 含义 | 处理 |
+|---|---|---|
+| `direct` | 上下文注入的 id 直传，已验证 jsonl 存在 | 最可靠，直接用 session_id |
+| `hook` | cwd 匹配映射命中且 jsonl 新鲜 | 可用 |
+| `fingerprint` | hook 未命中，靠指纹 grep 匹配 | 可用（指纹须选本次会话独有文本） |
+| `recent` | 兜底取最新 jsonl | 弱判据，多会话并发时不可信，宁可用「项目-日期」 |
+| `none` | 完全找不到 | 退回「项目-日期」格式 |
+
+### 使用规则
+
+- **WorkBuddy 会话**：不适用（没有 Claude Code session id），照旧用「项目-日期」。
+- **Claude Code 会话**：优先 `method=hook`；拿到 session_id 后 `--session "<session_id>"`。
+- 不要自己用 mtime/时间猜最新 jsonl——多会话并发时不准确，这正是解析脚本存在的原因。
+
 ## 重要性怎么打分
 
 你要给两个分：`importance`（重要性）和 `urgency`（紧急度），都是 0-100。
