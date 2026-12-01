@@ -29,6 +29,21 @@ MAP_PATH = os.path.join(HOOKS_DIR, "session_map.json")
 PROJECTS_DIR = os.path.expanduser("~/.claude/projects")
 
 
+def find_transcripts(sid: str):
+    """按 id (支持前缀) 在 ~/.claude/projects/*/ 下定位 jsonl 文件列表。"""
+    out = []
+    if not os.path.isdir(PROJECTS_DIR):
+        return out
+    for d in os.listdir(PROJECTS_DIR):
+        pdir = os.path.join(PROJECTS_DIR, d)
+        if not os.path.isdir(pdir):
+            continue
+        for n in os.listdir(pdir):
+            if n.endswith(".jsonl") and n[:-len(".jsonl")].startswith(sid):
+                out.append(os.path.join(pdir, n))
+    return out
+
+
 def cwd_to_slug(cwd: str) -> str:
     """Claude Code 项目目录名规则: 全路径所有非字母数字字符(含 : \\ / . _ 空格)
     全部替换为 '-', 如 D:\\projects\\d3ems -> D--projects-d3ems。"""
@@ -112,8 +127,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cwd", required=True)
     ap.add_argument("--fingerprint", default="")
+    ap.add_argument("--session-id", dest="session_id", default="",
+                    help="上下文已注入的 session_id 时直传, 跳过 cwd 匹配 (最可靠)")
     ap.add_argument("--max-age-sec", type=float, default=86400)
     args = ap.parse_args()
+
+    # 0) 直通路径: Agent 从上下文 <session_info> 拿到 id, 只需验证 jsonl 存在
+    if args.session_id:
+        matches = [p for p in find_transcripts(args.session_id)]
+        if matches:
+            print("method=direct")
+            print(f"session_id={os.path.basename(matches[0])[:-len('.jsonl')]}")
+            print(f"transcript_path={matches[0]}")
+            return 0
+        print("WARN: --session-id 未找到对应 jsonl, 降级继续解析")
 
     entry = find_by_hook(args.cwd, args.max_age_sec)
     if entry:

@@ -56,6 +56,22 @@ def main() -> int:
         os.replace(tmp, MAP_PATH)
     except Exception:
         return 0
+
+    # SessionStart hook 的 stdout 会被 CC 注入对话上下文:
+    # 输出 hookSpecificOutput.additionalContext, 让 Agent 在会话内直接拿到
+    # 自己的 session_id, panel push 时可 --session-id 直传, 无需 cwd 推断。
+    print(json.dumps({
+        "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "additionalContext": (
+                f"<session_info>\n"
+                f"session_id: {session_id}\n"
+                f"transcript_path: {transcript_path}\n"
+                f"面板推送/会话接管时请直接使用此 session_id。\n"
+                f"</session_info>"
+            ),
+        }
+    }, ensure_ascii=False))
     return 0
 
 
