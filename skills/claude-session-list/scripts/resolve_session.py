@@ -35,6 +35,13 @@ def cwd_to_slug(cwd: str) -> str:
     return "".join(ch if ch.isalnum() else "-" for ch in cwd)
 
 
+def norm_cwd(path: str) -> str:
+    """cwd 归一化: Windows 下 hook 写入 d:\\projects\\x(反斜杠/小写), 调用方可能传
+    D:/projects/x 或 d:/projects/x —— 全等比较会误判未命中。统一转小写+正斜杠+去尾分隔符。"""
+    p = (path or "").replace("\\", "/").strip().lower()
+    return p.rstrip("/")
+
+
 def find_by_hook(cwd: str, max_age_sec: float):
     try:
         with open(MAP_PATH, "r", encoding="utf-8") as f:
@@ -42,7 +49,8 @@ def find_by_hook(cwd: str, max_age_sec: float):
     except Exception:
         return None
     now = time.time()
-    candidates = [e for e in data.get("entries", []) if e.get("cwd") == cwd]
+    target = norm_cwd(cwd)
+    candidates = [e for e in data.get("entries", []) if norm_cwd(e.get("cwd", "")) == target]
     candidates.sort(key=lambda e: e.get("ts", 0))
     for entry in reversed(candidates):
         tp = entry.get("transcript_path", "")
