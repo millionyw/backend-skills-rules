@@ -180,6 +180,22 @@ REGISTRY = [
         "config_steps": [],
         "deploy_rules": False,
     },
+    {
+        "id": 19,
+        "name": "claude-session-list",
+        "type": "skill",
+        "desc": "列出面板中待处理且关联 CC session_id 的事项 (最新优先，供选择接管会话；含 cc_session.py list/send 与 SessionStart hook 脚本)",
+        "config_steps": [],
+        "deploy_rules": False,
+    },
+    {
+        "id": 20,
+        "name": "claude-session-send",
+        "type": "skill",
+        "desc": "向选定 CC 会话下发指令并拿回结果 (claude --resume <id> -p headless；双写警戒/超时/权限模式保护)",
+        "config_steps": [],
+        "deploy_rules": False,
+    },
 ]
 
 

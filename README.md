@@ -112,6 +112,8 @@ cp config/servers.example.json config/servers.json
 | [agent-panel-push](skills/agent-panel-push/SKILL.md) | **Push pending items to a desktop floating panel** — Proactive trigger: push whenever you reach a conclusion, finish a task, need a decision, or find something important. Writes to a shared local SQLite; `--project` must be judged per task, never copied from examples. Requires Confirm Panel project (`AGENT_PANEL_HOME`). |
 | [agent-panel-assess](skills/agent-panel-assess/SKILL.md) | **Re-score panel items** — Re-evaluate importance/urgency of existing items; batch input via stdin JSON, program computes the ranking score uniformly. |
 | [agent-panel-status](skills/agent-panel-status/SKILL.md) | **Update item status and resolution** — Strict distinction between `done` and `dismissed`, supports session batch close and deferred reminders; resolution becomes a decision log. |
+| [claude-session-list](skills/claude-session-list/SKILL.md) | **List panel items bound to CC sessions** — Shows pending panel items carrying a real Claude Code session_id (UUID), newest first, for picking a session to take over. Ships `cc_session.py` (list + send) and the SessionStart hook scripts (`record_session.py` / `resolve_session.py`). |
+| [claude-session-send](skills/claude-session-send/SKILL.md) | **Send instructions into a CC session** — Resumes via `claude --resume <id> -p` headless and returns output; built-in double-write guard (mtime<300s), timeout, permission mode, cwd auto-resolved from transcript. |
 
 ### 🔧 Repository Maintenance
 
@@ -157,6 +159,8 @@ cp config/servers.example.json config/servers.json
 | Push a conclusion/decision to the desktop panel | `agent-panel-push` |
 | Re-rank panel items by importance/urgency | `agent-panel-assess` |
 | Mark a panel item done/dismissed/deferred | `agent-panel-status` |
+| List panel items bound to CC sessions / pick one to take over | `claude-session-list` |
+| Continue executing new instructions in a picked CC session | `claude-session-send` |
 | Sync skills/rules to this repo | `sync-skills-to-repo` |
 | ORM model vs DB table diff | `orm-diff` |
 | Ops not following standards | `AGENTS_OPS_RULES` |
@@ -190,6 +194,9 @@ backend-skills-rules/
 │   ├── agent-panel-push/       # Push pending items to desktop panel (proactive)
 │   ├── agent-panel-assess/     # Re-score panel items
 │   ├── agent-panel-status/     # Update panel item status & resolution
+│   ├── claude-session-list/    # List panel items bound to CC sessions (newest first)
+│   │   └── scripts/            # SessionStart hook + session resolver scripts
+│   ├── claude-session-send/    # Send instructions into a CC session (headless resume)
 │   ├── sync-skills-to-repo/   # Sync skills/rules to this repo
 │   └── orm-diff/              # ORM vs DB table structure diff
 │       └── scripts/

@@ -112,6 +112,8 @@ cp config/servers.example.json config/servers.json
 | [agent-panel-push](skills/agent-panel-push/SKILL.md) | **推送待确认事项到桌面悬浮面板** — 主动触发：得出结论、任务做完、需要拍板或有重要发现即推；写入共享本地 SQLite；`--project` 必须按当前任务自行判断，禁止照抄示例。依赖 Confirm Panel 项目（`AGENT_PANEL_HOME`）。 |
 | [agent-panel-assess](skills/agent-panel-assess/SKILL.md) | **重估面板事项优先级** — 重新评估已有事项的重要性与紧急度；批量打分走 stdin JSON，排序分由程序统一计算。 |
 | [agent-panel-status](skills/agent-panel-status/SKILL.md) | **更新事项状态与处理结论** — 严格区分 `done` 与 `dismissed`，支持按会话批量收尾和稍后提醒；resolution 沉淀为决策日志。 |
+| [claude-session-list](skills/claude-session-list/SKILL.md) | **列出关联 CC 会话的面板事项** — 只列面板中带真实 Claude Code session_id（UUID）的待处理事项，最新优先，供选择接管会话；附带 `cc_session.py`（list+send）与 SessionStart hook 脚本（`record_session.py` / `resolve_session.py`）。 |
+| [claude-session-send](skills/claude-session-send/SKILL.md) | **向选定 CC 会话下发指令** — `claude --resume <id> -p` headless 恢复并拿回结果；内置双写警戒（mtime<300s）、超时保护、权限模式、cwd 从 transcript 自动解析。 |
 
 ### 🔧 仓库维护
 
@@ -157,6 +159,8 @@ cp config/servers.example.json config/servers.json
 | 把结论/待确认事项推到桌面面板 | `agent-panel-push` |
 | 按重要性/紧急度重排面板事项 | `agent-panel-assess` |
 | 标记面板事项完成/忽略/稍后 | `agent-panel-status` |
+| 列出关联 CC 会话的面板事项 / 选一个接管 | `claude-session-list` |
+| 在选定的 CC 会话中继续执行新指令 | `claude-session-send` |
 | ORM 模型与数据库表结构不一致 | `orm-diff` |
 | 运维操作不规范 | `AGENTS_OPS_RULES` |
 
@@ -189,6 +193,9 @@ backend-skills-rules/
 │   ├── agent-panel-push/       # 推送待确认事项到桌面面板（主动触发）
 │   ├── agent-panel-assess/     # 重估面板事项优先级
 │   ├── agent-panel-status/     # 更新面板事项状态与结论
+│   ├── claude-session-list/    # 列出关联 CC 会话的面板事项（最新优先）
+│   │   └── scripts/            # SessionStart hook + 会话解析脚本
+│   ├── claude-session-send/    # 向选定 CC 会话下发指令（headless resume）
 │   ├── sync-skills-to-repo/   # 同步技能/规则到本仓库
 │   └── orm-diff/              # ORM 与数据库表结构对比
 │       └── scripts/
