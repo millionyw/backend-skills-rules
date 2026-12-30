@@ -56,7 +56,7 @@ REGISTRY = [
         "id": 3,
         "name": "git-add-message",
         "type": "skill",
-        "desc": "暂存代码并更新 commit message 文档（以用户意图为锚点，ruff 格式审查、智能合并已有条目、禁止 git commit）",
+        "desc": "暂存代码并更新 commit message 文档（以用户意图为锚点；暂存前有代码审查门禁：会话改过代码且未跑 /code-review、/simplify 时先询问；ruff 格式审查、智能合并已有条目、禁止 git commit）",
         "config_steps": [],
         "deploy_rules": False,
     },
