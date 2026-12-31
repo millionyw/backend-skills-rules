@@ -96,7 +96,7 @@ cp config/servers.example.json config/servers.json
 
 | Skill | Description |
 |-------|-------------|
-| [git-add-message](skills/git-add-message/SKILL.md) | **Stage code and sync with change log** — Collects modified files from session, runs ruff check/format on Python files, asks to stage, then generates commit message entries based on user intent (not just diff), intelligently merges into existing related entries. A review gate runs first: if the session modified code without running both /code-review and /simplify, it asks whether to run them before staging. Updates `docs/虚拟电厂后端更新-commit-message.md`. Only performs `git add` and doc updates; never runs `git commit`. |
+| [git-add-message](skills/git-add-message/SKILL.md) | **Stage code and sync with change log** — Collects modified files from session, runs ruff check/format on Python files, asks to stage, then generates commit message entries based on user intent (not just diff), intelligently merges into existing related entries. A review gate runs first: if the session modified code without completing review, it asks whether to review before staging, in the order /code-review → fix the findings → /simplify. Updates `docs/虚拟电厂后端更新-commit-message.md`. Only performs `git add` and doc updates; never runs `git commit`. |
 | [git-commit](skills/git-commit/SKILL.md) | **Full commit workflow** — ruff fix → per-file staging (excludes LOCAL_ONLY_FILES) → reads commit message doc → commit → fetch/rebase, preserving local rule files on conflict. |
 
 ### 📋 Project & Work Management

@@ -96,7 +96,7 @@ cp config/servers.example.json config/servers.json
 
 | 技能 | 说明 |
 |------|------|
-| [git-add-message](skills/git-add-message/SKILL.md) | **暂存代码并更新 commit message 文档（以用户意图为锚点）** — 暂存前先过代码审查门禁：会话改过代码且 /code-review、/simplify 未都执行时，先询问是否执行这两个审查技能。自动收集会话改动文件、ruff 格式审查与修复 Python 文件、询问暂存，以用户意图驱动生成 commit message（而非仅依赖 git diff），智能合并到已有相关条目。写入 `docs/虚拟电厂后端更新-commit-message.md`。仅执行 `git add` 和文档写入，禁止执行 `git commit`。 |
+| [git-add-message](skills/git-add-message/SKILL.md) | **暂存代码并更新 commit message 文档（以用户意图为锚点）** — 暂存前先过代码审查门禁：会话改过代码且审查未完成时，先询问是否执行，顺序为 /code-review → 修复发现的问题 → /simplify。自动收集会话改动文件、ruff 格式审查与修复 Python 文件、询问暂存，以用户意图驱动生成 commit message（而非仅依赖 git diff），智能合并到已有相关条目。写入 `docs/虚拟电厂后端更新-commit-message.md`。仅执行 `git add` 和文档写入，禁止执行 `git commit`。 |
 | [git-commit](skills/git-commit/SKILL.md) | **完整提交流程** — ruff 修复 → 逐文件暂存（排除 LOCAL_ONLY_FILES）→ 读取 commit message 文档 → 提交 → fetch/rebase，冲突时保留本地规则文件。 |
 
 ### 📋 项目管理与工作记录
